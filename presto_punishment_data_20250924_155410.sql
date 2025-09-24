@@ -38,8 +38,8 @@ SELECT DISTINCT
     pd.admin_url,
     pd.reviewer,
     pd.remark
-FROM mp_order.dwd_order_item_all_ent_df__br_s0_live orders
-FULL OUTER JOIN brbi_listings.punishment_data pd
+FROM dwd_order_item orders
+FULL OUTER JOIN punishment_data pd
 
     ON TRY_CAST(pd.shop_id AS INTEGER) = orders.shop_id
 LEFT JOIN managed m 
