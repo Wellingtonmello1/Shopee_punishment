@@ -3,7 +3,7 @@ WITH managed AS ( -- seller gerenciado
         CAST(shop_id AS VARCHAR) AS shop_id,
         array_join(array_agg(DISTINCT cluster), ', ') AS cluster,
         array_join(array_agg(DISTINCT rm_email), ', ') AS rm_email
-    FROM brbi_bdcluster.rm_accounts_view
+    FROM rm_accounts_view
     WHERE grass_month = DATE_TRUNC('MONTH', DATE(CURRENT_TIMESTAMP AT TIME ZONE 'America/Sao_Paulo'))
     GROUP BY shop_id
 ),
@@ -12,7 +12,7 @@ oklist AS ( -- seller oklist
     SELECT DISTINCT 
         CAST(a.shop_id AS VARCHAR) AS shop_id,
         array_join(array_agg(DISTINCT list), ', ') AS categoria_oklist
-    FROM brbi_listings.sellers_oklist_br a
+    FROM sellers_oklist_br a
     GROUP BY a.shop_id
 )
 
